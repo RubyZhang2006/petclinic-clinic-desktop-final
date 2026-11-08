@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+
+<html th:lang="${#locale.language}" th:fragment="layout (template, menu)" xmlns:th="https://www.thymeleaf.org">
+
+<head>
+
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="shortcut icon" type="image/x-icon" th:href="@{/resources/images/favicon.png}">
+  <title th:text="#{layoutTitle}">PetClinic :: a Spring Framework demonstration</title>
+  <link th:href="@{/webjars/font-awesome/css/font-awesome.min.css}" rel="stylesheet">
+  <link rel="stylesheet" th:href="@{/resources/css/petclinic.css}" />
+
+<link rel="stylesheet" th:href="@{/resources/css/clinic.css(v=8)}" />
+</head>
+
+<body>
+
+  <nav class="navbar navbar-expand-lg navbar-dark clinic-navbar" role="navigation">
+    <div class="container-fluid">
+      <a class="navbar-brand" th:href="@{/}"><span></span></a>
+      <form style="display:flex;align-items:center;gap:12px;margin:10px 0 10px auto;order:2;flex-shrink:0" class="session-controls" th:if="${currentRole!=''}" method="post" th:action="@{/logout}">
+        <span style="color:#fff;font-size:15px" class="session-username" th:text="${loginName}"></span>
+        <button class="logout-button" style="color:#fff;background:#b42318;border:1px solid #ffb4ad;border-radius:6px;padding:10px 20px;min-height:42px;font-size:16px;font-weight:700;cursor:pointer;white-space:nowrap" type="submit" th:text="#{auth.logout}"></button>
+      </form>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#main-navbar">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="main-navbar" style>
+
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0" th:remove="all">
+
+          <li th:fragment="menuItem (link,active,title,glyph,text)" th:class="nav-item">
+            <a th:class="${active==menu ? 'nav-link active' : 'nav-link'}" th:href="@{__${link}__}" th:title="${title}">
+              <span th:class="'fa fa-'+${glyph}" class="fa fa-home"></span>
+              <span th:text="${text}">Template</span>
+            </a>
+          </li>
+
+        </ul>
+
+        <ul class="nav navbar-nav me-auto"><li class="nav-item"><a class="nav-link" th:href="@{/}" th:text="#{home}"></a></li><li class="nav-item" th:if="${currentRole=='OWNER'}"><a class="nav-link" th:href="@{/owner/home}" th:text="#{portal.petProfiles}"></a></li><li class="nav-item" th:if="${currentRole=='OWNER'}"><a class="nav-link" th:href="@{/appointments}" th:text="#{clinic.text72}"></a></li><li class="nav-item" th:if="${currentRole=='OWNER'}"><a class="nav-link" th:href="@{/owner/records}" th:text="#{portal.records}"></a></li><li class="nav-item" th:if="${currentRole=='VET'}"><a class="nav-link" th:href="@{/vet/appointments}" th:text="#{portal.currentBookings}"></a></li><li class="nav-item" th:if="${currentRole=='VET'}"><a class="nav-link" th:href="@{/reception}" th:text="#{reception.workbench}"></a></li><li class="nav-item" th:if="${currentRole=='VET'}"><a class="nav-link" th:href="@{/vet/history}" th:text="#{portal.history}"></a></li><li class="nav-item" th:if="${currentRole=='ADMIN'}"><a class="nav-link" th:href="@{/admin/appointments}" th:text="#{portal.bookingsOverview}"></a></li><li class="nav-item" th:if="${currentRole=='ADMIN'}"><a class="nav-link" th:href="@{/admin/reception}" th:text="#{auth.overview}"></a></li><li class="nav-item" th:if="${currentRole=='ADMIN'}"><a class="nav-link" th:href="@{/admin/history}" th:text="#{portal.historyOverview}"></a></li><li class="nav-item" th:if="${currentRole=='ADMIN'}"><a class="nav-link" th:href="@{/admin/owners}" th:text="#{findOwners}"></a></li><li class="nav-item" th:if="${currentRole=='ADMIN'}"><a class="nav-link" th:href="@{/schedules}" th:text="#{clinic.text61}"></a></li><li class="nav-item" th:if="${currentRole=='ADMIN'}"><a class="nav-link" th:href="@{/admin/accounts}" th:text="#{auth.accounts}"></a></li><li class="nav-item" th:if="${currentRole!=''}"><a class="nav-link" th:href="@{/account/password}" th:text="#{auth.changePassword}"></a></li></ul>
+      </div>
+    </div>
+  <div class="container-fluid pb-2 language-menu"><span th:text="#{language}"></span>: <a href="?lang=zh" lang="zh" data-language="zh">简体中文</a> | <a href="?lang=en" lang="en" data-language="en">English</a></div>
+</nav>
+  <div class="container-fluid">
+    <div class="container xd-container">
+
+      <th:block th:insert="${template}" />
+
+      <br />
+      <br />
+      <div class="container">
+        <div class="row">
+          <div class="col-12 text-center">
+            <img src="../static/images/spring-logo.svg" th:src="@{/resources/images/spring-logo.svg}"
+              alt="VMware Tanzu Logo" class="logo">
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script th:src="@{/webjars/bootstrap/dist/js/bootstrap.bundle.min.js}"></script>
+
+<script>
+document.querySelectorAll('[data-language]').forEach(link => {
+ const url = new URL(window.location.href);
+ url.searchParams.set('lang', link.dataset.language);
+ link.href = url.toString();
+});
+</script>
+<script th:src="@{/resources/js/filters.js(v=4)}"></script>
+<script th:src="@{/resources/js/pet-profile.js(v=2)}"></script></body>
+
+</html>

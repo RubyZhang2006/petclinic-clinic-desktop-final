@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org" th:replace="~{fragments/layout :: layout (~{::body},'clinic')}">
+<body>
+<main class="clinic-workspace">
+<section class="welcome-hero">
+<img th:src="@{/resources/images/welcome-pet-hospital.png}" alt="" aria-hidden="true">
+<div class="hero-copy">
+<p class="eyebrow" th:text="#{portal.brand}">PETCLINIC</p>
+<h1 th:text="#{portal.welcome}">
+</h1><p class="business-hours" th:text="#{hours.welcome}"></p>
+<p th:text="#{portal.welcomeSubtitle}">
+</p>
+</div>
+</section>
+<div class="module-grid">
+<a class="module-card" th:if="${currentRole=='OWNER'}" th:href="@{/owner/home}" th:text="#{portal.petProfiles}">
+</a>
+<a class="module-card" th:if="${currentRole=='OWNER'}" th:href="@{/appointments}" th:text="#{clinic.text72}">
+</a>
+<a class="module-card" th:if="${currentRole=='OWNER'}" th:href="@{/owner/records}" th:text="#{portal.records}">
+</a>
+<a class="module-card" th:if="${currentRole=='VET'}" th:href="@{/vet/appointments}" th:text="#{portal.currentBookings}">
+</a>
+<a class="module-card" th:if="${currentRole=='VET'}" th:href="@{/reception}" th:text="#{reception.workbench}">
+</a>
+<a class="module-card" th:if="${currentRole=='VET'}" th:href="@{/vet/history}" th:text="#{portal.history}">
+</a>
+<a class="module-card" th:if="${currentRole=='ADMIN'}" th:href="@{/admin/appointments}" th:text="#{portal.bookingsOverview}">
+</a>
+<a class="module-card" th:if="${currentRole=='ADMIN'}" th:href="@{/admin/reception}" th:text="#{auth.overview}">
+</a>
+<a class="module-card" th:if="${currentRole=='ADMIN'}" th:href="@{/admin/history}" th:text="#{portal.historyOverview}">
+</a>
+</div>
+</main>
+</body>
+</html>
