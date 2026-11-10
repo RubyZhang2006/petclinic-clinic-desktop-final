@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org" th:replace="~{fragments/layout :: layout (~{::body},'clinic')}">
+<body>
+<main class="clinic-workspace">
+<h2>
+<span th:text="#{auth.login}">
+</span>
+</h2>
+<p>
+<span th:text="#{auth.intro}">
+</span>
+</p>
+<p class="alert alert-danger" th:if="${param.error}" th:text="#{auth.loginFailed}">
+</p>
+<p class="alert alert-info" th:if="${param.expired}" th:text="#{auth.expired}">
+</p>
+<p class="alert alert-success" th:if="${param.changed}" th:text="#{auth.passwordChanged}">
+</p>
+<p class="alert alert-success" th:if="${param.logout}" th:text="#{auth.loggedOut}"></p>
+<form method="post" th:action="@{/login}">
+<label>
+<span th:text="#{auth.username}">
+</span>
+<input class="form-control" type="text" name="username" required autocomplete="username">
+</label>
+<label>
+<span th:text="#{auth.password}">
+</span>
+<input class="form-control" type="password" name="password" required autocomplete="current-password">
+</label>
+<button class="btn btn-primary" type="submit">
+<span th:text="#{auth.login}">
+</span>
+</button>
+</form>
+<p><a class="btn btn-primary" th:href="@{/register}" th:text="#{auth.register}"></a></p><p class="alert alert-success" th:if="${param.registered}" th:text="#{auth.registered}"></p>
+</main>
+</body>
+</html>

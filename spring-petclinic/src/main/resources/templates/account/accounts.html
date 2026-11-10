@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org" th:replace="~{fragments/layout :: layout (~{::body},'clinic')}">
+<body>
+<main class="clinic-workspace">
+<h2>
+<span th:text="#{auth.accounts}">
+</span>
+</h2>
+<p class="alert alert-success" th:if="${accountSuccess}" th:text="#{auth.accountCreated}">
+</p>
+<form method="get" class="filter-bar" data-auto-filter><label><span th:text="#{auth.username}"></span><input name="keyword" th:value="${keyword}" maxlength="100"></label><label><span th:text="#{auth.role}"></span><select name="roleFilter"><option value="" th:text="#{petx.allRoles}"></option><option th:each="r:${ {'OWNER','VET','ADMIN'} }" th:value="${r}" th:selected="${r==roleFilter}" th:text="${#messages.msg('auth.role.'+r)}"></option></select></label><label><span th:text="#{auth.enabled}"></span><select name="enabledFilter"><option value="" th:text="#{clinic.text3}"></option><option value="true" th:selected="${enabledFilter=='true'}" th:text="#{auth.yes}"></option><option value="false" th:selected="${enabledFilter=='false'}" th:text="#{auth.no}"></option></select></label><button class="btn btn-primary" th:text="#{clinic.text5}"></button></form><h3>
+<span th:text="#{auth.createAccount}">
+</span>
+</h3>
+<form class="aligned-form" method="post" th:action="@{/admin/accounts}">
+<label>
+<span th:text="#{auth.username}">
+</span>
+<input class="form-control" type="text" name="username" required pattern="[a-zA-Z0-9._-]{3,40}">
+</label>
+<label>
+<span th:text="#{auth.initialPassword}">
+</span>
+<input class="form-control" type="password" name="password" required minlength="10" maxlength="72" autocomplete="new-password">
+</label>
+<label>
+<span th:text="#{auth.role}">
+</span>
+<select name="role" id="account-role">
+<option value="OWNER" th:text="#{auth.role.OWNER}">
+</option>
+<option value="VET" th:text="#{auth.role.VET}">
+</option>
+<option value="ADMIN" th:text="#{auth.role.ADMIN}">
+</option>
+</select>
+</label>
+<label>
+<span th:text="#{auth.binding}">
+</span>
+<select name="binding" id="account-binding" required>
+<option value="" th:text="#{clinic.text58}">
+</option>
+<option th:each="o:${ownerBindings}" data-role="OWNER" th:value="${o.id}" th:text="${o.id+' / '+o.first_name+' '+o.last_name}">
+</option>
+<option th:each="v:${vetBindings}" data-role="VET" th:value="${v.id}" th:text="${v.id+' / '+v.first_name+' '+v.last_name}">
+</option>
+</select>
+</label>
+<button class="btn btn-primary">
+<span th:text="#{auth.createAccount}">
+</span>
+</button>
+</form>
+<p>
+<span th:text="#{auth.bindingHelp}">
+</span>
+</p>
+<table class="table">
+<tr>
+<th>
+<span th:text="#{auth.username}">
+</span>
+</th>
+<th>
+<span th:text="#{auth.role}">
+</span>
+</th>
+<th>
+<span th:text="#{auth.binding}">
+</span>
+</th>
+<th>
+<span th:text="#{auth.enabled}">
+</span>
+</th>
+<th>
+<span th:text="#{auth.actions}">
+</span>
+</th>
+</tr>
+<tr th:each="u:${accounts}">
+<td th:text="${u.username}">
+</td>
+<td th:text="${#messages.msg('auth.role.'+u.role)}">
+</td>
+<td th:text="${u.owner_id != null ? u.owner_id : u.vet_id}">
+</td>
+<td th:text="${u.enabled} ? #{auth.yes} : #{auth.no}">
+</td>
+<td>
+<form method="post" th:action="@{/admin/accounts/{id}/enabled(id=${u.id})}">
+<input type="hidden" name="enabled" th:value="${!u.enabled}">
+<button class="btn btn-default" th:text="${u.enabled} ? #{auth.disable} : #{auth.enable}">
+</button>
+</form>
+<form method="post" th:action="@{/admin/accounts/{id}/password(id=${u.id})}">
+<input name="password" type="password" minlength="10" maxlength="72" required autocomplete="new-password">
+<button class="btn btn-default">
+<span th:text="#{auth.reset}">
+</span>
+</button>
+</form>
+</td>
+</tr>
+</table>
+<script>
+const role=document.getElementById('account-role'),binding=document.getElementById('account-binding');
+function update(){binding.disabled=role.value==='ADMIN';binding.required=!binding.disabled;Array.from(binding.options).forEach(o=>{o.hidden=!!o.dataset.role&&o.dataset.role!==role.value;o.disabled=o.hidden;});binding.value='';}role.addEventListener('change',update);update();
+</script>
+</main>
+</body>
+</html>
