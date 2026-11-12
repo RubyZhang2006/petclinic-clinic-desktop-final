@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org" th:replace="~{fragments/layout :: layout (~{::body},'clinic')}">
+<body>
+<main class="clinic-workspace">
+<h2>
+<span th:text="#{auth.mySchedules}">
+</span>
+</h2>
+<form method="get" data-auto-filter>
+<input type="date" th:max="${bookingLastDay}" name="date" th:value="${date}" required>
+<button th:text="#{clinic.text62}">
+</button>
+</form>
+<table class="table">
+<tr th:each="s:${slots}">
+<td th:text="${s.starts_at}">
+</td>
+<td th:text="${s.ends_at}">
+</td>
+<td th:text="${s.open} ? #{clinic.open} : #{clinic.closed}">
+</td>
+</tr>
+</table>
+</main>
+</body>
+</html>
