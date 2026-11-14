@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org" th:replace="~{fragments/layout :: layout (~{::body},'clinic')}">
+<body>
+<main class="clinic-workspace">
+<h2><th:block th:text="#{clinic.text32}">预约详情</th:block></h2>
+<p><th:block th:text="#{clinic.text33}">预约编号：</th:block><span th:text="${a.number}">
+</span>
+</p>
+<p><th:block th:text="#{clinic.text34}">宠物：</th:block><span th:text="${a.pet_name}">
+</span><th:block th:text="#{clinic.text35}"> / 主人电话：</th:block><span th:text="${a.telephone}">
+</span>
+</p>
+<p><th:block th:text="#{clinic.text36}">时段：</th:block><span th:text="${a.starts_at}">
+</span><th:block th:text="#{clinic.text37}"> / 医生：</th:block><span th:text="${a.vet_first+' '+a.vet_last}">
+</span>
+</p>
+<p><th:block th:text="#{clinic.text38}">状态：</th:block><strong th:text="${#messages.msg('status.' + a.status)}">
+</strong>
+</p>
+<p th:text="${a.reason}">
+</p>
+<div th:if="${a.status=='BOOKED'}">
+<form th:if="${currentRole=='VET'}" method="post" th:action="@{/appointments/{id}/check-in(id=${a.id})}">
+<button class="btn btn-primary"><th:block th:text="#{clinic.text39}">登记到诊（仅当天）</th:block></button>
+</form>
+<form th:if="${currentRole=='OWNER'}" method="post" th:action="@{/appointments/{id}/cancel(id=${a.id})}">
+<input name="reason" th:placeholder="#{clinic.cancelReason}" maxlength="255" required>
+<button class="btn btn-default"><th:block th:text="#{clinic.text40}">取消预约</th:block></button>
+</form>
+<form th:if="${currentRole=='OWNER'}" method="post" th:action="@{/appointments/{id}/reschedule(id=${a.id})}">
+<select name="slotId" required>
+<option th:each="s:${futureSlots}" th:value="${s.id}" th:text="#{clinic.vetSlot(${s.vetId},${s.startsAt})}">
+</option>
+</select>
+<input name="reason" th:placeholder="#{clinic.rescheduleReason}" maxlength="255" required>
+<button class="btn btn-default"><th:block th:text="#{clinic.text41}">改约</th:block></button>
+</form>
+<form th:if="${currentRole=='VET'}" method="post" th:action="@{/appointments/{id}/no-show(id=${a.id})}">
+<input name="reason" th:placeholder="#{clinic.noShowReason}" maxlength="255" required>
+<button class="btn btn-default"><th:block th:text="#{clinic.text42}">标记未到诊（预约日期过后）</th:block></button>
+</form>
+</div>
+<form th:if="${a.status=='CHECKED_IN' and currentRole=='VET'}" method="post" th:action="@{/appointments/{id}/start(id=${a.id})}">
+<button class="btn btn-primary"><th:block th:text="#{clinic.text43}">开始接诊</th:block></button>
+</form>
+<a th:if="${a.status=='COMPLETED' or (a.status=='IN_PROGRESS' and currentRole=='VET')}" class="btn btn-primary" th:href="@{/consultations/{id}(id=${a.id})}"><th:block th:text="#{clinic.text44}">就诊记录</th:block></a>
+<a th:href="@{/pets/{id}/records(id=${a.pet_id})}"><th:block th:text="#{clinic.text45}">宠物历史记录</th:block></a>
+<p><span th:text="#{auth.arrivedAt}"></span> <span th:text="${a.checked_in_at ?: '-'}"></span> / <span th:text="#{auth.startedAt}"></span> <span th:text="${a.started_at ?: '-'}"></span> / <span th:text="#{auth.completedAt}"></span> <span th:text="${a.completed_at ?: '-'}"></span></p>
+<h3><th:block th:text="#{clinic.text46}">操作历史</th:block></h3>
+<table class="table">
+<tr th:each="e:${events}">
+<td th:text="${e.occurred_at}">
+</td>
+<td th:text="${e.actor_user_id ?: '-'}"></td><td th:text="${e.actor_role ?: '-'}"></td><td th:text="${e.event_type}">
+</td>
+<td th:text="${e.reason}">
+</td>
+<td th:text="${e.old_slot_id}">
+</td>
+<td th:text="${e.new_slot_id}">
+</td>
+</tr>
+</table>
+</main>
+</body>
+</html>

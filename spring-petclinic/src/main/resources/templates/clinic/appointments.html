@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org" th:replace="~{fragments/layout :: layout (~{::body},'clinic')}">
+<body>
+<main class="clinic-workspace">
+<h2 th:text="${reception} ? #{clinic.titleReception} : #{clinic.titleAppointments}">
+</h2>
+<a th:if="${currentRole=='OWNER'}" class="btn btn-primary" th:href="@{/appointments/new}"><th:block th:text="#{clinic.text1}">新增预约</th:block></a>
+<form method="get" data-auto-filter>
+<label th:if="${currentRole=='ADMIN'}"><span th:text="#{auth.ownerFilter}"></span><input type="number" name="ownerFilter" th:value="${ownerFilter}"></label>
+<label th:if="${currentRole=='ADMIN'}"><span th:text="#{auth.keyword}"></span><input name="keyword" th:value="${keyword}" maxlength="100"></label>
+<input type="date" th:max="${bookingLastDay}" name="date" th:value="${date}" th:readonly="${reception}">
+<input th:if="${!reception}" type="date" th:max="${bookingLastDay}" name="endDate" th:value="${endDate}" th:attr="aria-label=#{clinic.endDate}">
+<select name="vetId" class="form-control">
+<option value=""><th:block th:text="#{clinic.text2}">全部兽医</th:block></option>
+<option th:each="v:${vets}" th:value="${v.id}" th:text="${v.name}" th:selected="${v.id == vetId}">
+</option>
+</select>
+<select name="status">
+<option value=""><th:block th:text="#{clinic.text3}">全部状态</th:block></option>
+<option th:each="s:${statuses}" th:value="${s}" th:text="${#messages.msg('status.' + s.name())}" th:selected="${s.name()==status}">
+</option>
+</select>
+<select name="petId">
+<option value=""><th:block th:text="#{clinic.text4}">全部宠物</th:block></option>
+<option th:each="p:${pets}" th:value="${p.id}" th:text="${p.ownerName+' / '+p.name}" th:selected="${p.id==petId}">
+</option>
+</select>
+<button class="btn btn-default"><th:block th:text="#{clinic.text5}">筛选</th:block></button>
+</form>
+<table class="table">
+<tr>
+<th><th:block th:text="#{clinic.text6}">时段</th:block></th>
+<th><th:block th:text="#{clinic.text7}">宠物 / 主人</th:block></th>
+<th><th:block th:text="#{clinic.text8}">医生</th:block></th>
+<th><th:block th:text="#{clinic.text9}">状态</th:block></th>
+<th>
+</th>
+</tr>
+<tr th:each="a:${rows}">
+<td th:text="${a.starts_at}">
+</td>
+<td th:text="${a.pet_name+' / '+a.owner_first+' '+a.owner_last}">
+</td>
+<td th:text="${a.vet_first+' '+a.vet_last}">
+</td>
+<td th:text="${#messages.msg('status.' + a.status)}">
+</td>
+<td>
+<a th:href="@{/appointments/{id}(id=${a.id})}"><th:block th:text="#{clinic.text10}">详情与操作</th:block></a>
+</td>
+</tr>
+</table>
+<p th:if="${#lists.isEmpty(rows)}"><th:block th:text="#{clinic.text11}">暂无符合条件的预约。</th:block></p>
+<a th:if="${page>0}" th:href="@{''(date=${date},endDate=${endDate},ownerFilter=${ownerFilter},keyword=${keyword},vetId=${vetId},status=${status},petId=${petId},page=${page-1})}"><th:block th:text="#{clinic.text12}">上一页</th:block></a> <a th:if="${#lists.size(rows)==20}" th:href="@{''(date=${date},endDate=${endDate},ownerFilter=${ownerFilter},keyword=${keyword},vetId=${vetId},status=${status},petId=${petId},page=${page+1})}"><th:block th:text="#{clinic.text13}">下一页</th:block></a>
+</main>
+</body>
+</html>

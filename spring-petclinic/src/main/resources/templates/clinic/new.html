@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org" th:replace="~{fragments/layout :: layout (~{::body},'clinic')}">
+<body>
+<main class="clinic-workspace">
+<h2><th:block th:text="#{clinic.text1}">新增预约</th:block></h2>
+<p><th:block th:text="#{clinic.text52}">先筛选日期和兽医，再选择主人、其名下宠物及开放时段。</th:block></p>
+<form method="get" id="slot-filter" data-auto-filter>
+<input type="hidden" name="ownerId" th:value="${ownerId}">
+<input type="hidden" name="petId" th:value="${petId}">
+<input type="date" th:min="${today}" th:max="${bookingLastDay}" name="date" th:value="${date}" required>
+<select name="vetId" class="form-control">
+<option value=""><th:block th:text="#{clinic.text2}">全部兽医</th:block></option>
+<option th:each="v:${vets}" th:value="${v.id}" th:text="${v.name}" th:selected="${v.id == vetId}">
+</option>
+</select>
+<button class="btn btn-default"><th:block th:text="#{clinic.text53}">查询时段</th:block></button>
+</form>
+<form method="post" th:action="@{/appointments}">
+<label><th:block th:text="#{clinic.text56}">宠物（含主人姓名）</th:block></label>
+<select name="petId" id="pet-select" required>
+<option th:each="p:${pets}" th:attr="data-owner=${p.ownerId}" th:value="${p.id}" th:text="${p.name}" th:selected="${p.id==petId}">
+</option>
+</select>
+<label><th:block th:text="#{clinic.text57}">可用时段</th:block></label>
+<select name="slotId" th:disabled="${#lists.isEmpty(slots)}" required>
+<option value=""><th:block th:text="#{clinic.text58}">请选择</th:block></option>
+<option th:each="s:${slots}" th:value="${s.id}" th:text="${s.label}">
+</option>
+</select>
+<p th:if="${#lists.isEmpty(slots)}" class="alert alert-info" th:text="#{clinic.noAvailableSlots}"></p>
+<label><th:block th:text="#{clinic.text59}">预约原因</th:block></label>
+<textarea name="reason" maxlength="500" class="form-control">
+</textarea>
+<button class="btn btn-primary" th:disabled="${#lists.isEmpty(slots)}"><th:block th:text="#{clinic.text60}">确认预约</th:block></button>
+</form>
+
+</main>
+</body>
+</html>
