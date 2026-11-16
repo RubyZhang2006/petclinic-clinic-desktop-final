@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org" th:replace="~{fragments/layout :: layout (~{::body},'clinic')}">
+<body>
+<main class="clinic-workspace">
+<h2><th:block th:text="#{clinic.text47}">操作未完成</th:block></h2>
+<p class="alert alert-danger" th:text="${error}">
+</p>
+<p><th:block th:text="#{clinic.text48}">请使用浏览器返回保留已填内容，核对后重试；数据冲突时先刷新相关页面。</th:block></p>
+<a th:href="@{/appointments}"><th:block th:text="#{clinic.text49}">预约列表</th:block></a> · <a th:href="@{/schedules}"><th:block th:text="#{clinic.text50}">排班</th:block></a>
+</main>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org" th:replace="~{fragments/layout :: layout (~{::body},'clinic')}">
+<body>
+<main class="clinic-workspace">
+<h2><th:block th:text="#{clinic.text51}">宠物就诊历史</th:block></h2>
+<h3><th:block th:text="#{clinic.text22}">新就诊记录</th:block></h3>
+<table class="table">
+<tr>
+<th><th:block th:text="#{clinic.text23}">记录状态</th:block></th>
+<th><th:block th:text="#{clinic.text24}">医生编号</th:block></th>
+<th><th:block th:text="#{clinic.text25}">提交时间</th:block></th>
+<th><th:block th:text="#{clinic.text26}">症状</th:block></th>
+<th><th:block th:text="#{clinic.text27}">诊断</th:block></th>
+<th><th:block th:text="#{clinic.text28}">治疗建议</th:block></th>
+<th><th:block th:text="#{clinic.text18}">备注</th:block></th>
+</tr>
+<tr th:each="r:${history}" th:if="${r.status=='FINAL'}">
+<td><th:block th:text="#{clinic.text29}">正式记录</th:block></td>
+<td th:text="${r.vetId}">
+</td>
+<td th:text="${r.recordedAt}">
+</td>
+<td th:text="${r.symptoms}">
+</td>
+<td th:text="${r.diagnosis}">
+</td>
+<td th:text="${r.treatment}">
+</td>
+<td th:text="${r.notes}">
+</td>
+</tr>
+</table>
+<h3><th:block th:text="#{clinic.text30}">原有历史登记</th:block></h3>
+<p><th:block th:text="#{clinic.text31}">旧记录仅保留原始日期与描述，医生和诊断未记录；未来日期不表示已实际接诊。</th:block></p>
+<table class="table">
+<tr th:each="v:${legacy}">
+<td th:text="${v.visit_date}">
+</td>
+<td th:text="${v.description}">
+</td>
+</tr>
+</table>
+</main>
+</body>
+</html>

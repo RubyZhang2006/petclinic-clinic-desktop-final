@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org" th:replace="~{fragments/layout :: layout (~{::body},'clinic')}">
+<body>
+<main class="clinic-workspace">
+<header class="page-heading">
+<h2 th:text="#{reception.workbench}">
+</h2>
+<p th:text="${date}">
+</p>
+</header>
+<form method="get" data-auto-filter class="filter-bar">
+<label>
+<span th:text="#{auth.keyword}">
+</span>
+<input name="keyword" maxlength="100" th:value="${keyword}">
+</label>
+<button class="btn btn-primary" th:text="#{clinic.text5}">
+</button>
+<button type="button" class="btn btn-default" onclick="location.reload()" th:text="#{auth.refresh}">
+</button>
+</form>
+<div class="reception-board">
+<section class="reception-lane" th:each="lane:${lanes}">
+<h3>
+<span th:text="${#messages.msg('portal.state.'+lane.state)}">
+</span> <strong th:text="${lane.total}">
+</strong>
+</h3>
+<div class="lane-scroll">
+<p th:if="${lane.total==0}" th:text="#{reception.empty}">
+</p>
+<article class="reception-card" th:each="a:${lane.rows}">
+<div class="case-title">
+<img class="case-avatar" th:src="@{/pets/{id}/avatar(id=${a.pet_id})}" alt="">
+<h4 th:text="${a.pet_name}">
+</h4>
+</div>
+<p th:text="${a.first_name+' '+a.last_name}">
+</p>
+<p th:text="${#temporals.format(a.starts_at,'yyyy-MM-dd HH:mm')}">
+</p>
+<p th:text="${a.reason}">
+</p>
+<form th:if="${lane.state=='WAIT'}" method="post" th:action="@{/appointments/{id}/start(id=${a.id})}">
+<button class="btn btn-primary" th:text="#{clinic.text43}">
+</button>
+</form>
+<a th:if="${lane.state=='IN_PROGRESS'}" class="btn btn-primary" th:href="@{/consultations/{id}(id=${a.id})}" th:text="#{reception.continue}">
+</a>
+<a th:if="${lane.state=='COMPLETED'}" class="btn btn-default" th:href="@{/consultations/{id}(id=${a.id})}" th:text="#{clinic.text44}">
+</a>
+<a th:href="@{/appointments/{id}(id=${a.id})}" th:text="#{clinic.text10}">
+</a>
+</article>
+</div>
+</section>
+</div>
+</main>
+</body>
+</html>
