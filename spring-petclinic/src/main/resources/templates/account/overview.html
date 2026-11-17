@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org" th:replace="~{fragments/layout :: layout (~{::body},'clinic')}">
+<body>
+<main class="clinic-workspace">
+<h2>
+<span th:text="#{auth.overview}">
+</span>
+</h2>
+<p>
+<span th:text="#{auth.lastUpdated}">
+</span> <span th:text="${updatedAt}">
+</span>
+</p>
+<form method="get" data-auto-filter>
+<select name="vetId">
+<option value="" th:text="#{clinic.text2}">
+</option>
+<option th:each="v:${vets}" th:value="${v.id}" th:selected="${v.id==vetId}" th:text="${v.name}">
+</option>
+</select>
+<button class="btn btn-primary" th:text="#{clinic.text5}">
+</button>
+<button type="button" class="btn btn-default" onclick="location.reload()" th:text="#{auth.refresh}">
+</button>
+</form>
+<div class="reception-summary">
+<a class="btn btn-default" th:each="c:${counts}" th:href="@{/appointments(date=${date},vetId=${vetId},status=${c.key})}">
+<span th:text="${#messages.msg('status.'+c.key)}">
+</span>: <strong th:text="${c.value}">
+</strong>
+</a>
+</div>
+<div class="reception-board"><section class="reception-lane" th:each="lane:${lanes}"><h3 th:text="${#messages.msg('status.'+lane.state)}"></h3><p th:if="${#lists.isEmpty(lane.rows)}" th:text="#{reception.empty}"></p><article class="reception-card" th:each="a:${lane.rows}"><h4 th:text="${a.pet_name}"></h4><p><span th:text="#{clinic.text8}"></span>: <strong th:text="${a.vet_first+' '+a.vet_last}"></strong></p><p th:text="${a.starts_at}"></p><p th:text="${a.owner_first+' '+a.owner_last}"></p><a th:href="@{/admin/appointments/{id}(id=${a.id})}" th:text="#{clinic.text10}"></a></article><a th:href="@{/appointments(date=${date},vetId=${vetId},status=${lane.state})}" th:text="#{reception.viewAll}"></a></section></div>
+<h3>
+<span th:text="#{auth.previousCases}">
+</span>
+</h3>
+<table class="table">
+<tr th:each="a:${previous}">
+<td th:text="${a.starts_at}">
+</td>
+<td th:text="${a.pet_name}">
+</td>
+<td th:text="${a.first_name+' '+a.last_name}">
+</td>
+<td>
+<a th:href="@{/appointments/{id}(id=${a.id})}" th:text="#{clinic.text10}">
+</a>
+</td>
+</tr>
+</table>
+<a th:if="${previousPage>0}" th:href="@{/admin/reception(vetId=${vetId},page=${page},previousPage=${previousPage-1})}" th:text="#{previous}">
+</a> <a th:if="${#lists.size(previous)==20}" th:href="@{/admin/reception(vetId=${vetId},page=${page},previousPage=${previousPage+1})}" th:text="#{next}">
+</a>
+<p id="refresh-error" class="alert alert-warning" hidden th:text="#{auth.refreshFailed}"></p>
+<script>
+let timer, request;
+const initialDay=new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Shanghai'});
+function schedule(){clearTimeout(timer);if(!document.hidden)timer=setTimeout(refresh,30000);}
+async function refresh(){
+ if(document.hidden)return;
+ if(new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Shanghai'})!==initialDay){location.reload();return;}
+ request=new AbortController();
+ try{const response=await fetch(location.href,{signal:request.signal,cache:'no-store'});if(response.redirected&&new URL(response.url).pathname==='/login'){location.href=response.url;return;}if(!response.ok)throw new Error('refresh');const doc=new DOMParser().parseFromString(await response.text(),'text/html');const next=doc.querySelector('main.clinic-workspace');if(!next)throw new Error('refresh');document.querySelector('main.clinic-workspace').innerHTML=next.innerHTML;}
+ catch(error){if(error.name!=='AbortError')document.getElementById('refresh-error').hidden=false;}
+ finally{request=null;schedule();}
+}
+document.addEventListener('visibilitychange',()=>{clearTimeout(timer);if(document.hidden){if(request)request.abort();}else refresh();});schedule();
+</script>
+</main>
+</body>
+</html>

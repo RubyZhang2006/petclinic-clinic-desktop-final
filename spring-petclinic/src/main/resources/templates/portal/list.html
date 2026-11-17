@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org" th:replace="~{fragments/layout :: layout (~{::body},'clinic')}">
+<body>
+<main class="clinic-workspace">
+<header class="page-heading">
+<h2 th:text="${mode=='history'} ? (${currentRole=='OWNER'} ? #{portal.records} : (${currentRole=='ADMIN'} ? #{portal.historyOverview} : #{portal.history})) : (${mode=='daily'} ? #{auth.overview} : (${currentRole=='ADMIN'} ? #{portal.bookingsOverview} : #{portal.currentBookings}))">
+</h2>
+<p th:if="${mode=='bookings'}" th:text="#{portal.windowHint}">
+</p>
+<p th:if="${mode=='daily'}" th:text="${date}"></p>
+</header>
+<div class="week-strip" th:if="${mode=='bookings'}">
+<a th:each="day:${days}" th:classappend="${day==date} ? 'selected'" th:href="@{''(date=${day},vetId=${vetId},keyword=${keyword},state=${state})}">
+<small th:text="${#temporals.format(day,'EEE')}">
+</small>
+<strong th:text="${#temporals.format(day,'MM-dd')}">
+</strong>
+</a>
+</div>
+<form method="get" data-auto-filter class="filter-bar">
+<label th:if="${mode=='bookings'}">
+<span th:text="#{date}">
+</span>
+<input type="date" name="date" th:value="${date}" th:min="${today}" th:max="${bookingLastDay}">
+</label>
+<th:block th:if="${mode=='history'}">
+<label>
+<span th:text="#{portal.from}">
+</span>
+<input type="date" name="from" th:value="${from}" th:max="${today}">
+</label>
+<label>
+<span th:text="#{portal.to}">
+</span>
+<input type="date" name="to" th:value="${to}" th:max="${today}">
+</label>
+</th:block>
+<label th:if="${currentRole=='ADMIN'}"><span th:text="#{clinic.text8}"></span><select name="vetId">
+<option value="" th:text="#{clinic.text2}">
+</option>
+<option th:each="v:${vets}" th:value="${v.id}" th:selected="${v.id==vetId}" th:text="${v.name}">
+</option>
+</select></label>
+<label>
+<span th:text="#{auth.keyword}">
+</span>
+<input name="keyword" maxlength="100" th:value="${keyword}">
+</label>
+<label th:if="${currentRole=='ADMIN'}"><span th:text="#{clinic.text9}"></span><select name="state">
+<option value="" th:text="#{clinic.text3}">
+</option>
+<th:block th:if="${mode!='history'}">
+<option value="WAIT" th:selected="${state=='WAIT'}" th:text="#{portal.state.WAIT}">
+</option>
+<option value="IN_PROGRESS" th:selected="${state=='IN_PROGRESS'}" th:text="#{portal.state.IN_PROGRESS}">
+</option>
+</th:block>
+<option value="COMPLETED" th:selected="${state=='COMPLETED'}" th:text="#{portal.state.COMPLETED}">
+</option>
+<option th:if="${mode=='history'}" value="NO_SHOW" th:selected="${state=='NO_SHOW'}" th:text="#{portal.state.NO_SHOW}">
+</option>
+</select></label>
+<button class="btn btn-primary" th:text="#{clinic.text5}">
+</button>
+</form>
+<div class="reception-summary" th:if="${mode=='daily'}">
+<div class="summary-box" th:each="count:${counts}">
+<span th:text="${#messages.msg('portal.state.'+count.key)}">
+</span>
+<strong th:text="${count.value}">
+</strong>
+</div>
+</div>
+<p th:if="${#lists.isEmpty(rows)}" th:text="#{clinic.text11}">
+</p>
+<div class="table-responsive">
+<table class="table portal-table">
+<thead>
+<tr>
+<th th:text="#{clinic.text6}">
+</th>
+<th th:text="#{clinic.text7}">
+</th>
+<th th:text="#{clinic.text8}">
+</th>
+<th th:text="#{clinic.text9}">
+</th>
+<th th:text="#{clinic.text70}">
+</th>
+</tr>
+</thead>
+<tbody>
+<th:block th:each="a,iter:${rows}">
+<tr class="time-divider" th:if="${mode=='bookings' and (iter.first or rows[iter.index-1].slot_time!=a.slot_time)}">
+<td colspan="5" th:text="${a.slot_time}">
+</td>
+</tr>
+<tr>
+<td th:text="${#temporals.format(a.starts_at,'yyyy-MM-dd HH:mm')}">
+</td>
+<td>
+<strong th:text="${a.pet_name}">
+</strong>
+<br>
+<span th:text="${a.first_name+' '+a.last_name}">
+</span>
+</td>
+<td th:text="${a.vet_first+' '+a.vet_last}">
+</td>
+<td>
+<span class="state-pill" th:attr="data-state=${a.display_status}" th:text="${#messages.msg('portal.state.'+a.display_status)}">
+</span>
+</td>
+<td>
+<a th:href="@{/appointments/{id}(id=${a.id})}" th:text="#{clinic.text10}">
+</a> <a th:if="${a.status=='COMPLETED'}" th:href="@{/consultations/{id}(id=${a.id})}" th:text="#{clinic.text44}">
+</a>
+</td>
+</tr>
+</th:block>
+</tbody>
+</table>
+</div>
+<div class="pagination" th:if="${mode!='daily'}">
+<a th:if="${page>0}" th:href="@{''(date=${mode=='bookings'?date:null},from=${from},to=${to},vetId=${vetId},keyword=${keyword},state=${state},page=${page-1})}" th:text="#{previous}">
+</a>
+<a th:if="${#lists.size(rows)==30}" th:href="@{''(date=${mode=='bookings'?date:null},from=${from},to=${to},vetId=${vetId},keyword=${keyword},state=${state},page=${page+1})}" th:text="#{next}">
+</a>
+</div>
+</main>
+</body>
+</html>
