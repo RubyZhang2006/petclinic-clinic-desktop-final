@@ -1,0 +1,8 @@
+<!DOCTYPE html><html xmlns:th="https://www.thymeleaf.org" th:replace="~{fragments/layout :: layout (~{::body},'clinic')}"><body><main class="clinic-workspace"><h2 th:text="${creating==true}?#{addPet}:#{editPet}"></h2>
+<form class="pet-edit-form aligned-form" method="post" th:action="${creating==true}?@{/owner/pets/new}:@{/owner/pets/{id}/edit(id=${pet.id})}">
+<label><span th:text="#{name}"></span><input name="name" th:value="${pet.name}" maxlength="30" required></label>
+<label><span th:text="#{birthDate}"></span><input type="date" name="birthDate" th:value="${pet['birth_date']==null?'':#strings.substring(pet.birth_date.toString(),0,10)}" th:max="${today}" required></label>
+<label><span th:text="#{type}"></span><select name="typeId" th:disabled="${creating!=true}" required><option th:each="t:${types}" th:value="${t.id}" th:selected="${t.id==pet['type_id']}" th:text="${#messages.msgOrNull('petType.'+t.name)?:t.name}"></option></select></label>
+<label><span th:text="#{petx.sex}"></span><select name="sex" th:disabled="${creating!=true}" required><option th:each="s:${ {'UNKNOWN','MALE','FEMALE'} }" th:value="${s}" th:selected="${s==pet.sex}" th:text="${#messages.msg('petx.sex.'+s)}"></option></select></label>
+<label class="health-field"><span th:text="#{petx.health}"></span><textarea name="healthStatus" maxlength="1000" th:text="${pet.health_status}" rows="3"></textarea></label>
+<p th:if="${creating!=true}" class="field-hint" th:text="#{petx.lockHint}"></p><button class="btn btn-primary" th:text="#{auth.save}"></button><a th:href="@{/owner/home}" th:text="#{petx.back}"></a></form></main></body></html>

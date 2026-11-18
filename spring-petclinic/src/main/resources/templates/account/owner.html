@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org" th:replace="~{fragments/layout :: layout (~{::body},'clinic')}">
+<body>
+<main class="clinic-workspace">
+<header class="page-heading">
+<h2 th:text="#{portal.petProfiles}">
+</h2>
+<p th:text="#{portal.profileIntro}">
+</p>
+</header>
+<section class="profile-panel">
+<h3 th:text="#{auth.myProfile}">
+</h3>
+<p th:text="${profile.first_name+' '+profile.last_name+' / '+profile.telephone}">
+</p>
+<p th:text="${profile.address+' / '+profile.city}">
+</p>
+<details>
+<summary th:text="#{portal.editProfile}">
+</summary>
+<form method="post" th:action="@{/owner/profile}">
+<label>
+<span th:text="#{firstName}">
+</span>
+<input name="firstName" th:value="${profile.first_name}" maxlength="30" required>
+</label>
+<label>
+<span th:text="#{lastName}">
+</span>
+<input name="lastName" th:value="${profile.last_name}" maxlength="30" required>
+</label>
+<label>
+<span th:text="#{telephone}">
+</span>
+<input name="telephone" th:value="${profile.telephone}" maxlength="11" required pattern="[0-9]{11}" inputmode="numeric">
+</label>
+<label>
+<span th:text="#{address}">
+</span>
+<input name="address" th:value="${profile.address}" maxlength="255" required>
+</label>
+<label>
+<span th:text="#{city}">
+</span>
+<input name="city" th:value="${profile.city}" maxlength="80" required>
+</label>
+<button class="btn btn-primary" th:text="#{auth.save}">
+</button>
+</form>
+<p class="field-hint" th:text="#{portal.phoneHint}">
+</p>
+</details>
+</section>
+<h3 th:text="#{auth.myPets}">
+</h3>
+<p th:if="${#lists.isEmpty(pets)}" th:text="#{auth.noPets}">
+</p>
+<a class="btn btn-primary" th:href="@{/owner/pets/new}" th:text="#{addPet}"></a><p class="field-hint" th:text="#{petx.retireHint}"></p><div class="pet-grid">
+<article class="pet-card" th:each="p:${pets}">
+<img class="pet-avatar" th:src="@{/pets/{id}/avatar(id=${p.id})}" th:alt="${p.name}">
+<h3 th:text="${p.name}">
+</h3>
+<p th:text="${#messages.msgOrNull('petType.'+p.type_name) ?: p.type_name}">
+</p>
+<p th:text="${p.birth_date==null?'-':#strings.substring(p.birth_date.toString(),0,10)}">
+</p>
+<p th:text="${#messages.msg('petx.sex.'+p.sex)}"></p><p th:text="${#strings.isEmpty(p.health_status)?#messages.msg('petx.unspecified'):p.health_status}"></p>
+<form method="post" th:action="@{/owner/pets/{id}/retire(id=${p.id})}" class="retire-pet" th:attr="data-confirm=#{petx.confirmRetire}"><button class="btn btn-outline-danger" th:text="#{petx.retire}"></button></form>
+<a class="btn btn-primary" th:href="@{/owner/pets/{id}/edit(id=${p.id})}" th:text="#{editPet}">
+</a>
+<a th:href="@{/appointments/new(petId=${p.id})}" th:text="#{clinic.text1}">
+</a>
+<form method="post" enctype="multipart/form-data" th:action="@{/owner/pets/{id}/avatar(id=${p.id})}">
+<label>
+<span th:text="#{portal.avatar}">
+</span>
+<input type="file" name="avatar" accept="image/png,image/jpeg" required>
+</label>
+<button class="btn btn-default" th:text="#{portal.upload}">
+</button>
+</form>
+<p class="field-hint" th:text="#{portal.avatarHint}">
+</p>
+</article>
+</div>
+</main>
+</body>
+</html>
