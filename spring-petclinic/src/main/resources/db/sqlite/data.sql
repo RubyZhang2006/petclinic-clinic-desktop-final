@@ -1,0 +1,56 @@
+CREATE TABLE IF NOT EXISTS bootstrap_marker (id INTEGER PRIMARY KEY);
+INSERT OR IGNORE INTO vets SELECT 1, 'James', 'Carter' WHERE NOT EXISTS (SELECT 1 FROM bootstrap_marker WHERE id=1);
+INSERT OR IGNORE INTO vets SELECT 2, 'Helen', 'Leary' WHERE NOT EXISTS (SELECT 1 FROM bootstrap_marker WHERE id=1);
+INSERT OR IGNORE INTO vets SELECT 3, 'Linda', 'Douglas' WHERE NOT EXISTS (SELECT 1 FROM bootstrap_marker WHERE id=1);
+INSERT OR IGNORE INTO vets SELECT 4, 'Rafael', 'Ortega' WHERE NOT EXISTS (SELECT 1 FROM bootstrap_marker WHERE id=1);
+INSERT OR IGNORE INTO vets SELECT 5, 'Henry', 'Stevens' WHERE NOT EXISTS (SELECT 1 FROM bootstrap_marker WHERE id=1);
+INSERT OR IGNORE INTO vets SELECT 6, 'Sharon', 'Jenkins' WHERE NOT EXISTS (SELECT 1 FROM bootstrap_marker WHERE id=1);
+
+INSERT OR IGNORE INTO specialties SELECT 1, 'radiology' WHERE NOT EXISTS (SELECT 1 FROM bootstrap_marker WHERE id=1);
+INSERT OR IGNORE INTO specialties SELECT 2, 'surgery' WHERE NOT EXISTS (SELECT 1 FROM bootstrap_marker WHERE id=1);
+INSERT OR IGNORE INTO specialties SELECT 3, 'dentistry' WHERE NOT EXISTS (SELECT 1 FROM bootstrap_marker WHERE id=1);
+
+INSERT OR IGNORE INTO vet_specialties SELECT 2, 1 WHERE NOT EXISTS (SELECT 1 FROM bootstrap_marker WHERE id=1);
+INSERT OR IGNORE INTO vet_specialties SELECT 3, 2 WHERE NOT EXISTS (SELECT 1 FROM bootstrap_marker WHERE id=1);
+INSERT OR IGNORE INTO vet_specialties SELECT 3, 3 WHERE NOT EXISTS (SELECT 1 FROM bootstrap_marker WHERE id=1);
+INSERT OR IGNORE INTO vet_specialties SELECT 4, 2 WHERE NOT EXISTS (SELECT 1 FROM bootstrap_marker WHERE id=1);
+INSERT OR IGNORE INTO vet_specialties SELECT 5, 1 WHERE NOT EXISTS (SELECT 1 FROM bootstrap_marker WHERE id=1);
+
+INSERT OR IGNORE INTO types SELECT 1, 'cat' WHERE NOT EXISTS (SELECT 1 FROM bootstrap_marker WHERE id=1);
+INSERT OR IGNORE INTO types SELECT 2, 'dog' WHERE NOT EXISTS (SELECT 1 FROM bootstrap_marker WHERE id=1);
+INSERT OR IGNORE INTO types SELECT 3, 'lizard' WHERE NOT EXISTS (SELECT 1 FROM bootstrap_marker WHERE id=1);
+INSERT OR IGNORE INTO types SELECT 4, 'snake' WHERE NOT EXISTS (SELECT 1 FROM bootstrap_marker WHERE id=1);
+INSERT OR IGNORE INTO types SELECT 5, 'bird' WHERE NOT EXISTS (SELECT 1 FROM bootstrap_marker WHERE id=1);
+INSERT OR IGNORE INTO types SELECT 6, 'hamster' WHERE NOT EXISTS (SELECT 1 FROM bootstrap_marker WHERE id=1);
+
+INSERT OR IGNORE INTO owners SELECT 1, 'George', 'Franklin', '110 W. Liberty St.', 'Madison', '60855510230' WHERE NOT EXISTS (SELECT 1 FROM bootstrap_marker WHERE id=1);
+INSERT OR IGNORE INTO owners SELECT 2, 'Betty', 'Davis', '638 Cardinal Ave.', 'Sun Prairie', '60855517490' WHERE NOT EXISTS (SELECT 1 FROM bootstrap_marker WHERE id=1);
+INSERT OR IGNORE INTO owners SELECT 3, 'Eduardo', 'Rodriquez', '2693 Commerce St.', 'McFarland', '60855587630' WHERE NOT EXISTS (SELECT 1 FROM bootstrap_marker WHERE id=1);
+INSERT OR IGNORE INTO owners SELECT 4, 'Harold', 'Davis', '563 Friendly St.', 'Windsor', '60855531980' WHERE NOT EXISTS (SELECT 1 FROM bootstrap_marker WHERE id=1);
+INSERT OR IGNORE INTO owners SELECT 5, 'Peter', 'McTavish', '2387 S. Fair Way', 'Madison', '60855527650' WHERE NOT EXISTS (SELECT 1 FROM bootstrap_marker WHERE id=1);
+INSERT OR IGNORE INTO owners SELECT 6, 'Jean', 'Coleman', '105 N. Lake St.', 'Monona', '60855526540' WHERE NOT EXISTS (SELECT 1 FROM bootstrap_marker WHERE id=1);
+INSERT OR IGNORE INTO owners SELECT 7, 'Jeff', 'Black', '1450 Oak Blvd.', 'Monona', '60855553870' WHERE NOT EXISTS (SELECT 1 FROM bootstrap_marker WHERE id=1);
+INSERT OR IGNORE INTO owners SELECT 8, 'Maria', 'Escobito', '345 Maple St.', 'Madison', '60855576830' WHERE NOT EXISTS (SELECT 1 FROM bootstrap_marker WHERE id=1);
+INSERT OR IGNORE INTO owners SELECT 9, 'David', 'Schroeder', '2749 Blackhawk Trail', 'Madison', '60855594350' WHERE NOT EXISTS (SELECT 1 FROM bootstrap_marker WHERE id=1);
+INSERT OR IGNORE INTO owners SELECT 10, 'Carlos', 'Estaban', '2335 Independence La.', 'Waunakee', '60855554870' WHERE NOT EXISTS (SELECT 1 FROM bootstrap_marker WHERE id=1);
+
+INSERT OR IGNORE INTO pets SELECT 1, 'Leo', '2010-09-07 00:00:00.000', 1, 1 WHERE NOT EXISTS (SELECT 1 FROM bootstrap_marker WHERE id=1);
+INSERT OR IGNORE INTO pets SELECT 2, 'Basil', '2012-08-06 00:00:00.000', 6, 2 WHERE NOT EXISTS (SELECT 1 FROM bootstrap_marker WHERE id=1);
+INSERT OR IGNORE INTO pets SELECT 3, 'Rosy', '2011-04-17 00:00:00.000', 2, 3 WHERE NOT EXISTS (SELECT 1 FROM bootstrap_marker WHERE id=1);
+INSERT OR IGNORE INTO pets SELECT 4, 'Jewel', '2010-03-07 00:00:00.000', 2, 3 WHERE NOT EXISTS (SELECT 1 FROM bootstrap_marker WHERE id=1);
+INSERT OR IGNORE INTO pets SELECT 5, 'Iggy', '2010-11-30 00:00:00.000', 3, 4 WHERE NOT EXISTS (SELECT 1 FROM bootstrap_marker WHERE id=1);
+INSERT OR IGNORE INTO pets SELECT 6, 'George', '2010-01-20 00:00:00.000', 4, 5 WHERE NOT EXISTS (SELECT 1 FROM bootstrap_marker WHERE id=1);
+INSERT OR IGNORE INTO pets SELECT 7, 'Samantha', '2012-09-04 00:00:00.000', 1, 6 WHERE NOT EXISTS (SELECT 1 FROM bootstrap_marker WHERE id=1);
+INSERT OR IGNORE INTO pets SELECT 8, 'Max', '2012-09-04 00:00:00.000', 1, 6 WHERE NOT EXISTS (SELECT 1 FROM bootstrap_marker WHERE id=1);
+INSERT OR IGNORE INTO pets SELECT 9, 'Lucky', '2011-08-06 00:00:00.000', 5, 7 WHERE NOT EXISTS (SELECT 1 FROM bootstrap_marker WHERE id=1);
+INSERT OR IGNORE INTO pets SELECT 10, 'Mulligan', '2007-02-24 00:00:00.000', 2, 8 WHERE NOT EXISTS (SELECT 1 FROM bootstrap_marker WHERE id=1);
+INSERT OR IGNORE INTO pets SELECT 11, 'Freddy', '2010-03-09 00:00:00.000', 5, 9 WHERE NOT EXISTS (SELECT 1 FROM bootstrap_marker WHERE id=1);
+INSERT OR IGNORE INTO pets SELECT 12, 'Lucky', '2010-06-24 00:00:00.000', 2, 10 WHERE NOT EXISTS (SELECT 1 FROM bootstrap_marker WHERE id=1);
+INSERT OR IGNORE INTO pets SELECT 13, 'Sly', '2012-06-08 00:00:00.000', 1, 10 WHERE NOT EXISTS (SELECT 1 FROM bootstrap_marker WHERE id=1);
+
+INSERT OR IGNORE INTO visits SELECT 1, 7, '2013-01-01 00:00:00.000', 'rabies shot' WHERE NOT EXISTS (SELECT 1 FROM bootstrap_marker WHERE id=1);
+INSERT OR IGNORE INTO visits SELECT 2, 8, '2013-01-02 00:00:00.000', 'rabies shot' WHERE NOT EXISTS (SELECT 1 FROM bootstrap_marker WHERE id=1);
+INSERT OR IGNORE INTO visits SELECT 3, 8, '2013-01-03 00:00:00.000', 'neutered' WHERE NOT EXISTS (SELECT 1 FROM bootstrap_marker WHERE id=1);
+INSERT OR IGNORE INTO visits SELECT 4, 7, '2013-01-04 00:00:00.000', 'spayed' WHERE NOT EXISTS (SELECT 1 FROM bootstrap_marker WHERE id=1);
+
+INSERT OR IGNORE INTO bootstrap_marker VALUES (1);
