@@ -1,0 +1,53 @@
+{
+  "name": "petclinic-desktop",
+  "version": "1.0.3",
+  "description": "宠物诊所管理系统",
+  "main": "main.js",
+  "scripts": {
+    "test": "node --test tests/*.test.cjs",
+    "start": "electron .",
+    "pack": "electron-builder --dir",
+    "dist": "electron-builder --win nsis"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "build": {
+    "electronDist": "node_modules/electron/dist",
+    "appId": "com.course.petclinic",
+    "productName": "宠物诊所管理系统",
+    "files": [
+      "main.js",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "backend",
+        "to": "backend"
+      },
+      {
+        "from": "runtime",
+        "to": "runtime"
+      }
+    ],
+    "win": {
+      "target": "nsis",
+      "executableName": "PetClinic"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": false,
+      "createDesktopShortcut": true,
+      "runAfterFinish": false,
+      "differentialPackage": false,
+      "useZip": true
+    },
+    "artifactName": "PetClinic-Setup-${version}.${ext}"
+  },
+  "devDependencies": {
+    "electron": "^45.4.1",
+    "electron-builder": "^26.18.0"
+  }
+}
