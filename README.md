@@ -15,6 +15,7 @@
 
 - `spring-petclinic/`：Web 应用源码、测试及设计文档。
 - `desktop/`：Electron 主进程、打包配置与退出逻辑测试。
+- [双人分工说明](spring-petclinic/docs/分工说明.md)：按提交记录逐条列出两位成员各自负责的模块、实现细节与验证结果。
 - [项目设计文档索引](spring-petclinic/docs/README.md)。
 
 ## Web 启动
